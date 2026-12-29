@@ -1,42 +1,17 @@
-# SLM DevOps Assistant — AWS EKS & Terraform Infrastructure
+# SLM DevOps Infrastructure (Terraform)
 
-Modular Infrastructure-as-Code (**Terraform** with official wrapped AWS modules) and **Kubernetes** deployment manifests for the `SLM-DevOps-Assistant` platform.
+Pure Infrastructure-as-Code (**Terraform** with wrapped official AWS Registry modules) for provisioning the AWS cloud foundation of **SLM-DevOps-Assistant** in `eu-west-1`.
 
-## Architecture Overview
+> Kubernetes deployments and Helm charts live in the sibling repository: **`SLM-DevOps-Helm`**.
 
-- **Public Entry (`AWS ALB Ingress`)**: Routes `/` → `chat-ui` (`:3000`) and `/api/v1/auth/github/*` → `langgraph-orchestrator` (`:8000`) with `180s` idle timeout for sandbox analysis runs.
-- **Core Platform (Private ClusterIP Services on EKS)**:
-  - `chat-ui` (`:3000`) — Next.js 16 frontend
-  - `langgraph-orchestrator` (`:8000`) — FastAPI + LangGraph multi-agent gateway
-  - `redis` (`:6379`) — Stateful persistence for LangGraph thread checkpoints & encrypted OAuth tokens
-  - `github-mcp-server` (`:8082`) — Official read-only/branch-PR GitHub MCP container
-  - `sandbox-mcp-server` (`:8083`) — Non-root isolated multi-language Semgrep/Lizard/Ruff/test runner (`NetworkPolicy` + IMDSv2 isolated)
-  - `slm-inference` (`:8080`) — Internal OpenAI-compatible SLM service endpoint (`http://slm-inference:8080/v1`), swappable from the inference proxy to quantized CPU/GPU Qwen or Phi models without changing orchestrator code.
+## Provisioned AWS Resources
 
-## Verified AWS Account Compatibility (`eu-west-1`)
+- **`modules/vpc`** *(wraps `terraform-aws-modules/vpc/aws`)*: Cost-lean 2-AZ public-subnet VPC (`10.0.0.0/16`, IGW, ALB tags, **0 NAT Gateways** — outbound GitHub clones & pulls route directly through the IGW with EC2 Security Groups blocking inbound access).
+- **`modules/ecr`** *(wraps `terraform-aws-modules/ecr/aws`)*: 4 private ECR repositories (`slm-devops/chat-ui`, `orchestrator`, `sandbox-mcp`, `slm-inference`) with scan-on-push and 5-image retention.
+- **`modules/eks`** *(wraps `terraform-aws-modules/eks/aws` + `terraform-aws-modules/iam/aws`)*: EKS `1.33`, OIDC/IRSA, EBS CSI driver, `2 x t3.large` CPU nodes with IMDSv2 `hop_limit = 1`, and an optional `enable_gpu_node_group` toggle (`false` by default).
+- **`modules/addons`** *(wraps `aws-ia/eks-blueprints-addons/aws`)*: AWS Load Balancer Controller (IRSA + Helm) and Metrics Server.
 
-- **Amazon EKS (`1.33`)**: Unlocked (`100` clusters quota; Standard Support).
-- **Compute (`EC2`)**: `16` On-Demand / `32` Spot standard CPU vCPUs (`2 x t3.large` default).
-- **Networking (`VPC` / `ALB`)**: Zero-NAT-Gateway public-subnet topology to minimize Free Plan credit burn; IMDSv2 `hop_limit = 1` enforced on all worker nodes.
-- **GPU Quotas (`G and VT`)**: `0` vCPUs by default; `enable_gpu_node_group` is `false` by default and can be toggled `true` once GPU quota is approved.
+## Scripts
 
-## Repository Structure
-
-```text
-SLM-DevOps-Infrastructure/
-├── terraform/
-│   ├── modules/
-│   │   ├── vpc/        # Wraps terraform-aws-modules/vpc/aws
-│   │   ├── ecr/        # Wraps terraform-aws-modules/ecr/aws
-│   │   ├── eks/        # Wraps terraform-aws-modules/eks/aws
-│   │   └── addons/     # Wraps aws-ia/eks-blueprints-addons/aws (ALB Controller)
-│   ├── main.tf
-│   ├── variables.tf
-│   ├── outputs.tf
-│   ├── providers.tf
-│   ├── versions.tf
-│   └── terraform.tfvars.example
-├── k8s/                # Namespace, ConfigMap, Secrets template, Workloads, NetworkPolicies, Ingress
-└── scripts/            # ECR build/push, K8s deploy, and clean ALB-first teardown
-```
-
+- `scripts/build-and-push.sh` — Builds Docker images from the 4 microservice repos and pushes them to ECR.
+- `scripts/teardown.sh` — Deletes the Kubernetes Ingress/ALB first and runs `terraform destroy` cleanly.

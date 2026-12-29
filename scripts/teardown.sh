@@ -13,3 +13,4 @@ sleep 20
 
 echo "==> Destroying Terraform infrastructure..."
 terraform -chdir="${INFRA_DIR}/terraform" destroy -auto-approve
+

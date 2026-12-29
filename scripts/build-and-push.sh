@@ -32,3 +32,4 @@ build_and_push "Sandbox-MCP-Server"           "slm-devops/sandbox-mcp"
 build_and_push "SLM-Mock"                     "slm-devops/slm-inference"
 
 echo "==> All 4 images pushed to ${ECR_REGISTRY} with tag '${IMAGE_TAG}'."
+
