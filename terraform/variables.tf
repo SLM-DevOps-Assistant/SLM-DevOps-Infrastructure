@@ -35,9 +35,15 @@ variable "availability_zones" {
 }
 
 variable "public_subnet_cidrs" {
-  description = "Public subnet CIDRs (cost-lean design avoiding NAT Gateway charges)."
+  description = "Public subnet CIDRs (hosts ONLY the AWS ALB and NAT Gateway)."
   type        = list(string)
   default     = ["10.0.1.0/24", "10.0.2.0/24"]
+}
+
+variable "private_subnet_cidrs" {
+  description = "Private subnet CIDRs (hosts all EKS worker nodes and application/sandbox pods)."
+  type        = list(string)
+  default     = ["10.0.11.0/24", "10.0.12.0/24"]
 }
 
 variable "cpu_instance_types" {
