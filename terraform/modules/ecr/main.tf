@@ -12,11 +12,11 @@ module "ecr" {
     rules = [
       {
         rulePriority = 1
-        description  = "Keep only the latest 5 images to minimize ECR storage usage"
+        description  = "Keep only the latest ${var.image_retention_count} images to minimize ECR storage usage"
         selection = {
           tagStatus   = "any"
           countType   = "imageCountMoreThan"
-          countNumber = 5
+          countNumber = var.image_retention_count
         }
         action = {
           type = "expire"
@@ -25,14 +25,3 @@ module "ecr" {
     ]
   })
 }
-
-variable "repository_names" {
-  description = "List of private ECR repository names to create."
-  type        = list(string)
-}
-
-output "repository_urls" {
-  description = "Map of ECR repository name to full registry URL."
-  value       = { for k, mod in module.ecr : k => mod.repository_url }
-}
-

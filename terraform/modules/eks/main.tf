@@ -13,10 +13,21 @@ module "eks" {
   enable_cluster_creator_admin_permissions = true
 
   cluster_addons = {
-    coredns    = {}
-    kube-proxy = {}
-    vpc-cni    = {}
+    coredns = {
+      most_recent = true
+    }
+    kube-proxy = {
+      most_recent = true
+    }
+    vpc-cni = {
+      most_recent = true
+      # Required on EKS so Kubernetes NetworkPolicy (`sandbox-mcp-isolation`) is enforced
+      configuration_values = jsonencode({
+        enableNetworkPolicy = "true"
+      })
+    }
     aws-ebs-csi-driver = {
+      most_recent              = true
       service_account_role_arn = module.ebs_csi_irsa.iam_role_arn
     }
   }
@@ -77,68 +88,4 @@ module "ebs_csi_irsa" {
       namespace_service_accounts = ["kube-system:ebs-csi-controller-sa"]
     }
   }
-}
-
-variable "cluster_name" {
-  type = string
-}
-
-variable "kubernetes_version" {
-  type = string
-}
-
-variable "vpc_id" {
-  type = string
-}
-
-variable "subnet_ids" {
-  type = list(string)
-}
-
-variable "cpu_instance_types" {
-  type = list(string)
-}
-
-variable "cpu_capacity_type" {
-  type = string
-}
-
-variable "cpu_desired_size" {
-  type = number
-}
-
-variable "cpu_min_size" {
-  type = number
-}
-
-variable "cpu_max_size" {
-  type = number
-}
-
-variable "enable_gpu_node_group" {
-  type = bool
-}
-
-variable "gpu_instance_types" {
-  type = list(string)
-}
-
-output "cluster_name" {
-  value = module.eks.cluster_name
-}
-
-output "cluster_endpoint" {
-  value = module.eks.cluster_endpoint
-}
-
-output "cluster_version" {
-  value = module.eks.cluster_version
-}
-
-output "cluster_certificate_authority_data" {
-  value = module.eks.cluster_certificate_authority_data
-}
-
-output "oidc_provider_arn" {
-  value = module.eks.oidc_provider_arn
 }

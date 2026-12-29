@@ -9,21 +9,18 @@ module "eks_blueprints_addons" {
 
   enable_aws_load_balancer_controller = true
   enable_metrics_server               = true
-}
 
-variable "cluster_name" {
-  type = string
+  # Required because nodes enforce IMDSv2 hop_limit=1, preventing pod access to 169.254.169.254
+  aws_load_balancer_controller = {
+    set = [
+      {
+        name  = "vpcId"
+        value = var.vpc_id
+      },
+      {
+        name  = "region"
+        value = var.aws_region
+      }
+    ]
+  }
 }
-
-variable "cluster_endpoint" {
-  type = string
-}
-
-variable "cluster_version" {
-  type = string
-}
-
-variable "oidc_provider_arn" {
-  type = string
-}
-
