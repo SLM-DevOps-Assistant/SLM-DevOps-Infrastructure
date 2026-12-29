@@ -47,9 +47,9 @@ variable "private_subnet_cidrs" {
 }
 
 variable "cpu_instance_types" {
-  description = "EC2 instance types for the general CPU managed node group."
+  description = "EC2 instance types for the general CPU managed node group (must be Free-Tier eligible on AWS Free Plan)."
   type        = list(string)
-  default     = ["t3.large"]
+  default     = ["m7i-flex.large"]
 }
 
 variable "cpu_capacity_type" {

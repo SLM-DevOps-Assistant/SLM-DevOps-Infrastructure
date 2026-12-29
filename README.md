@@ -8,7 +8,7 @@ Pure Infrastructure-as-Code (**Terraform** with wrapped official AWS Registry mo
 
 - **`modules/vpc`** *(wraps `terraform-aws-modules/vpc/aws`)*: Best-practice 2-AZ VPC (`10.0.0.0/16`) where **only the AWS ALB and 1 shared NAT Gateway** sit in `public_subnets`, while **all EKS worker nodes & pods run in `private_subnets`** with zero public IPs.
 - **`modules/ecr`** *(wraps `terraform-aws-modules/ecr/aws`)*: 4 private ECR repositories (`slm-devops/chat-ui`, `orchestrator`, `sandbox-mcp`, `slm-inference`) with scan-on-push and 5-image retention.
-- **`modules/eks`** *(wraps `terraform-aws-modules/eks/aws` + `terraform-aws-modules/iam/aws`)*: EKS `1.33`, OIDC/IRSA, EBS CSI driver, `2 x t3.large` CPU nodes with IMDSv2 `hop_limit = 1`, and an optional `enable_gpu_node_group` toggle (`false` by default).
+- **`modules/eks`** *(wraps `terraform-aws-modules/eks/aws` + `terraform-aws-modules/iam/aws`)*: EKS `1.33`, OIDC/IRSA, EBS CSI driver, `2 x m7i-flex.large` (8 GiB RAM Free-Tier-eligible) CPU nodes with IMDSv2 `hop_limit = 1`, and an optional `enable_gpu_node_group` toggle (`false` by default).
 - **`modules/addons`** *(wraps `aws-ia/eks-blueprints-addons/aws`)*: AWS Load Balancer Controller (IRSA + Helm) and Metrics Server.
 
 ## Scripts

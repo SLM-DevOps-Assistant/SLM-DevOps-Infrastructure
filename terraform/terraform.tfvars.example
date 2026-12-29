@@ -4,8 +4,8 @@ environment        = "dev"
 cluster_name       = "slm-devops-eks"
 kubernetes_version = "1.33"
 
-# Cost-lean CPU node defaults (fits inside AWS Free Plan standard CPU quotas)
-cpu_instance_types = ["t3.large"]
+# Cost-lean Free-Plan-eligible CPU node defaults (2 vCPU, 8 GiB RAM per node)
+cpu_instance_types = ["m7i-flex.large"]
 cpu_capacity_type  = "ON_DEMAND" # or "SPOT" for lower credit burn
 cpu_desired_size   = 2
 cpu_min_size       = 1
