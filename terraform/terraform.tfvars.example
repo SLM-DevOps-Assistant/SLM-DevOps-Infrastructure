@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars (gitignored) to customize deployment settings.
+aws_region         = "eu-west-1"
+environment        = "dev"
+cluster_name       = "slm-devops-eks"
+kubernetes_version = "1.33"
+
+# Cost-lean CPU node defaults (fits inside AWS Free Plan standard CPU quotas)
+cpu_instance_types = ["t3.large"]
+cpu_capacity_type  = "ON_DEMAND" # or "SPOT" for lower credit burn
+cpu_desired_size   = 2
+cpu_min_size       = 1
+cpu_max_size       = 3
+
+# Keep false until AWS Service Quota L-DB2E81BA (G and VT instances) > 0
+enable_gpu_node_group = false
+gpu_instance_types    = ["g4dn.xlarge"]
+

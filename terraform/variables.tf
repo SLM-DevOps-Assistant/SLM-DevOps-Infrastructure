@@ -1,0 +1,100 @@
+variable "aws_region" {
+  description = "AWS region where the EKS cluster, VPC, and ECR repositories are provisioned."
+  type        = string
+  default     = "eu-west-1"
+}
+
+variable "environment" {
+  description = "Deployment environment label (e.g., dev, staging, prod)."
+  type        = string
+  default     = "dev"
+}
+
+variable "cluster_name" {
+  description = "Name of the Amazon EKS cluster."
+  type        = string
+  default     = "slm-devops-eks"
+}
+
+variable "kubernetes_version" {
+  description = "Kubernetes control plane version (kept in AWS EKS Standard Support)."
+  type        = string
+  default     = "1.33"
+}
+
+variable "vpc_cidr" {
+  description = "IPv4 CIDR block for the cluster VPC."
+  type        = string
+  default     = "10.0.0.0/16"
+}
+
+variable "availability_zones" {
+  description = "Two Availability Zones used for ALB and EKS subnets."
+  type        = list(string)
+  default     = ["eu-west-1a", "eu-west-1b"]
+}
+
+variable "public_subnet_cidrs" {
+  description = "Public subnet CIDRs (cost-lean design avoiding NAT Gateway charges)."
+  type        = list(string)
+  default     = ["10.0.1.0/24", "10.0.2.0/24"]
+}
+
+variable "cpu_instance_types" {
+  description = "EC2 instance types for the general CPU managed node group."
+  type        = list(string)
+  default     = ["t3.large"]
+}
+
+variable "cpu_capacity_type" {
+  description = "Capacity type for CPU worker nodes: ON_DEMAND or SPOT."
+  type        = string
+  default     = "ON_DEMAND"
+
+  validation {
+    condition     = contains(["ON_DEMAND", "SPOT"], var.cpu_capacity_type)
+    error_message = "cpu_capacity_type must be either ON_DEMAND or SPOT."
+  }
+}
+
+variable "cpu_desired_size" {
+  description = "Desired number of CPU worker nodes."
+  type        = number
+  default     = 2
+}
+
+variable "cpu_min_size" {
+  description = "Minimum number of CPU worker nodes."
+  type        = number
+  default     = 1
+}
+
+variable "cpu_max_size" {
+  description = "Maximum number of CPU worker nodes."
+  type        = number
+  default     = 3
+}
+
+variable "enable_gpu_node_group" {
+  description = "Whether to provision an optional GPU node group for vLLM SLM inference (requires AWS G/VT quota > 0)."
+  type        = bool
+  default     = false
+}
+
+variable "gpu_instance_types" {
+  description = "EC2 GPU instance types when enable_gpu_node_group is true."
+  type        = list(string)
+  default     = ["g4dn.xlarge"]
+}
+
+variable "ecr_repositories" {
+  description = "Private Amazon ECR repository names for the platform microservices."
+  type        = list(string)
+  default = [
+    "slm-devops/chat-ui",
+    "slm-devops/orchestrator",
+    "slm-devops/sandbox-mcp",
+    "slm-devops/slm-inference",
+  ]
+}
+

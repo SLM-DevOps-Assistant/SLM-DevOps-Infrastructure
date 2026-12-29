@@ -1,0 +1,25 @@
+output "aws_region" {
+  description = "AWS region where infrastructure is deployed."
+  value       = var.aws_region
+}
+
+output "cluster_name" {
+  description = "Amazon EKS cluster name."
+  value       = module.eks.cluster_name
+}
+
+output "cluster_endpoint" {
+  description = "Amazon EKS Kubernetes API server endpoint."
+  value       = module.eks.cluster_endpoint
+}
+
+output "ecr_repository_urls" {
+  description = "Map of ECR repository name to full registry URI."
+  value       = module.ecr.repository_urls
+}
+
+output "configure_kubectl_command" {
+  description = "Command to configure local kubectl access to the EKS cluster."
+  value       = "aws eks update-kubeconfig --region ${var.aws_region} --name ${module.eks.cluster_name}"
+}
+
