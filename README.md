@@ -39,3 +39,4 @@ SLM-DevOps-Infrastructure/
 ├── k8s/                # Namespace, ConfigMap, Secrets template, Workloads, NetworkPolicies, Ingress
 └── scripts/            # ECR build/push, K8s deploy, and clean ALB-first teardown
 ```
+
