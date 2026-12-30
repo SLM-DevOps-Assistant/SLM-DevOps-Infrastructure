@@ -41,3 +41,11 @@ module "addons" {
   aws_region        = var.aws_region
 }
 
+module "cloudfront" {
+  source = "./modules/cloudfront"
+
+  name              = var.cluster_name
+  enabled           = var.enable_cloudfront
+  alb_origin_domain = var.alb_origin_domain
+}
+

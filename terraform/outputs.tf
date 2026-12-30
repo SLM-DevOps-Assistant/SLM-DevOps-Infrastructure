@@ -23,3 +23,13 @@ output "configure_kubectl_command" {
   value       = "aws eks update-kubeconfig --region ${var.aws_region} --name ${module.eks.cluster_name}"
 }
 
+output "cloudfront_url" {
+  description = "Public HTTPS URL fronted by CloudFront (empty when disabled)."
+  value       = module.cloudfront.cloudfront_url
+}
+
+output "cloudfront_distribution_id" {
+  description = "CloudFront distribution ID (empty when disabled)."
+  value       = module.cloudfront.cloudfront_distribution_id
+}
+

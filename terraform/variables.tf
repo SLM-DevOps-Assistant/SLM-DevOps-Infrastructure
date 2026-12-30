@@ -104,3 +104,15 @@ variable "ecr_repositories" {
   ]
 }
 
+variable "enable_cloudfront" {
+  description = "Whether to provision an HTTPS CloudFront edge distribution in front of the EKS ALB."
+  type        = bool
+  default     = false
+}
+
+variable "alb_origin_domain" {
+  description = "Public DNS hostname of the EKS ALB (set once Ingress is deployed and enable_cloudfront is true)."
+  type        = string
+  default     = ""
+}
+

@@ -15,3 +15,7 @@ cpu_max_size       = 3
 enable_gpu_node_group = false
 gpu_instance_types    = ["g4dn.xlarge"]
 
+# Enable HTTPS CloudFront edge in front of the Kubernetes-provisioned ALB
+enable_cloudfront = false
+alb_origin_domain = ""
+
