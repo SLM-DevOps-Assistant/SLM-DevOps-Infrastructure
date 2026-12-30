@@ -146,3 +146,9 @@ variable "enable_argocd" {
   default     = true
 }
 
+variable "cluster_admin_principal_arns" {
+  description = "Additional IAM user/role ARNs granted EKS cluster admin access for kubectl."
+  type        = list(string)
+  default     = ["arn:aws:iam::240797212774:user/junaid"]
+}
+

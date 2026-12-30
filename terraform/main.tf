@@ -29,17 +29,18 @@ module "github_oidc" {
 module "eks" {
   source = "./modules/eks"
 
-  cluster_name          = var.cluster_name
-  kubernetes_version    = var.kubernetes_version
-  vpc_id                = module.vpc.vpc_id
-  subnet_ids            = module.vpc.private_subnets
-  cpu_instance_types    = var.cpu_instance_types
-  cpu_capacity_type     = var.cpu_capacity_type
-  cpu_desired_size      = var.cpu_desired_size
-  cpu_min_size          = var.cpu_min_size
-  cpu_max_size          = var.cpu_max_size
-  enable_gpu_node_group = var.enable_gpu_node_group
-  gpu_instance_types    = var.gpu_instance_types
+  cluster_name                 = var.cluster_name
+  kubernetes_version           = var.kubernetes_version
+  vpc_id                       = module.vpc.vpc_id
+  subnet_ids                   = module.vpc.private_subnets
+  cpu_instance_types           = var.cpu_instance_types
+  cpu_capacity_type            = var.cpu_capacity_type
+  cpu_desired_size             = var.cpu_desired_size
+  cpu_min_size                 = var.cpu_min_size
+  cpu_max_size                 = var.cpu_max_size
+  enable_gpu_node_group        = var.enable_gpu_node_group
+  gpu_instance_types           = var.gpu_instance_types
+  cluster_admin_principal_arns = var.cluster_admin_principal_arns
 }
 
 module "secrets" {

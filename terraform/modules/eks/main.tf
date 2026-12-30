@@ -12,6 +12,20 @@ module "eks" {
   cluster_endpoint_private_access          = true
   enable_cluster_creator_admin_permissions = true
 
+  access_entries = {
+    for idx, arn in var.cluster_admin_principal_arns : "admin_${idx}" => {
+      principal_arn = arn
+      policy_associations = {
+        admin = {
+          policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+          access_scope = {
+            type = "cluster"
+          }
+        }
+      }
+    }
+  }
+
   cluster_addons = {
     coredns = {
       most_recent = true

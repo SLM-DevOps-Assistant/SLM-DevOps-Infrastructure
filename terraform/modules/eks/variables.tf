@@ -53,3 +53,9 @@ variable "gpu_instance_types" {
   type        = list(string)
 }
 
+variable "cluster_admin_principal_arns" {
+  description = "Additional IAM user/role ARNs granted EKS cluster admin access (for local kubectl access alongside CI)."
+  type        = list(string)
+  default     = []
+}
+
