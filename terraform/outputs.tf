@@ -43,3 +43,8 @@ output "slm_inference_secret_name" {
   value       = module.secrets.slm_inference_secret_name
 }
 
+output "github_actions_ecr_role_arn" {
+  description = "IAM Role ARN to set as GitHub Actions variable AWS_ROLE_ARN for keyless OIDC ECR pushes."
+  value       = module.github_oidc.role_arn
+}
+

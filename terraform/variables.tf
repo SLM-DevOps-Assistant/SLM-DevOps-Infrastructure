@@ -128,3 +128,15 @@ variable "secret_recovery_window_in_days" {
   default     = 0
 }
 
+variable "github_org" {
+  description = "GitHub organization or username owning the microservice repositories."
+  type        = string
+  default     = "SLM-DevOps-Assistant"
+}
+
+variable "create_github_oidc_provider" {
+  description = "Create the GitHub Actions IAM OIDC provider in AWS (set false if already created in this AWS account)."
+  type        = bool
+  default     = true
+}
+

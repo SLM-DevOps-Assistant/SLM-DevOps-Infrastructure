@@ -11,6 +11,7 @@ Pure Infrastructure-as-Code (**Terraform** with wrapped official AWS Registry mo
 - **`modules/eks`** *(wraps `terraform-aws-modules/eks/aws` + `terraform-aws-modules/iam/aws`)*: EKS `1.33`, OIDC/IRSA, EBS CSI driver, `2 x m7i-flex.large` (8 GiB RAM Free-Tier-eligible) CPU nodes with IMDSv2 `hop_limit = 1`, and an optional `enable_gpu_node_group` toggle (`false` by default).
 - **`modules/addons`** *(wraps `aws-ia/eks-blueprints-addons/aws`)*: AWS Load Balancer Controller (IRSA + Helm), Metrics Server, and **External Secrets Operator (ESO)** with least-privilege IRSA scoped strictly to the chart's Secrets Manager ARNs.
 - **`modules/secrets`**: Provisions empty AWS Secrets Manager containers (`slm-devops/orchestrator`, `slm-devops/slm-inference`) with zero secret values in Terraform state.
+- **`modules/github_oidc`**: Provisions the GitHub Actions OIDC provider and a least-privilege IAM Role (`github_actions_ecr_role_arn`) scoped strictly to `main` branch pushes on the 4 ECR repositories.
 
 ## Scripts
 

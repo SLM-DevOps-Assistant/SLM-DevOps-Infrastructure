@@ -23,3 +23,7 @@ alb_origin_domain = ""
 secret_prefix                  = "slm-devops"
 secret_recovery_window_in_days = 0 # Use 7-30 in production to protect against accidental deletion
 
+# GitHub Actions OIDC -> ECR push role
+github_org                  = "SLM-DevOps-Assistant"
+create_github_oidc_provider = true # Set false if your AWS account already has token.actions.githubusercontent.com
+

@@ -14,6 +14,15 @@ module "ecr" {
   repository_names = var.ecr_repositories
 }
 
+module "github_oidc" {
+  source = "./modules/github_oidc"
+
+  name                 = var.cluster_name
+  create_oidc_provider = var.create_github_oidc_provider
+  allowed_subjects     = ["repo:${var.github_org}/*:ref:refs/heads/main"]
+  ecr_repository_arns  = module.ecr.repository_arns
+}
+
 module "eks" {
   source = "./modules/eks"
 
