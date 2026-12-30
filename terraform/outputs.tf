@@ -48,3 +48,8 @@ output "github_actions_ecr_role_arn" {
   value       = module.github_oidc.role_arn
 }
 
+output "argocd_port_forward_command" {
+  description = "Command to access the private Argo CD UI locally via port-forward."
+  value       = "kubectl port-forward svc/argo-cd-argocd-server -n argocd 8080:443"
+}
+

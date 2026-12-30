@@ -40,3 +40,9 @@ variable "secrets_manager_arns" {
   default     = []
 }
 
+variable "enable_argocd" {
+  description = "Whether to install Argo CD for GitOps continuous delivery."
+  type        = bool
+  default     = true
+}
+

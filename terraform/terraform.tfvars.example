@@ -27,3 +27,6 @@ secret_recovery_window_in_days = 0 # Use 7-30 in production to protect against a
 github_org                  = "SLM-DevOps-Assistant"
 create_github_oidc_provider = true # Set false if your AWS account already has token.actions.githubusercontent.com
 
+# GitOps Continuous Delivery (Argo CD)
+enable_argocd = true
+

@@ -58,6 +58,7 @@ module "addons" {
   aws_region              = var.aws_region
   enable_external_secrets = true
   secrets_manager_arns    = module.secrets.secret_arns
+  enable_argocd           = var.enable_argocd
 }
 
 module "cloudfront" {

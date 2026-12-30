@@ -140,3 +140,9 @@ variable "create_github_oidc_provider" {
   default     = true
 }
 
+variable "enable_argocd" {
+  description = "Whether to install Argo CD in EKS for GitOps continuous delivery."
+  type        = bool
+  default     = true
+}
+
