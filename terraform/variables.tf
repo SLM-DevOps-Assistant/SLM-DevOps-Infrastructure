@@ -116,3 +116,15 @@ variable "alb_origin_domain" {
   default     = ""
 }
 
+variable "secret_prefix" {
+  description = "Prefix for AWS Secrets Manager secret names synced by External Secrets Operator."
+  type        = string
+  default     = "slm-devops"
+}
+
+variable "secret_recovery_window_in_days" {
+  description = "Days before deleted AWS Secrets Manager secrets are purged (0 for dev teardown/redeploy; 7-30 for prod)."
+  type        = number
+  default     = 0
+}
+

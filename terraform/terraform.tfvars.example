@@ -19,3 +19,7 @@ gpu_instance_types    = ["g4dn.xlarge"]
 enable_cloudfront = false
 alb_origin_domain = ""
 
+# AWS Secrets Manager (synced into EKS by External Secrets Operator)
+secret_prefix                  = "slm-devops"
+secret_recovery_window_in_days = 0 # Use 7-30 in production to protect against accidental deletion
+

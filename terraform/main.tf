@@ -30,15 +30,25 @@ module "eks" {
   gpu_instance_types    = var.gpu_instance_types
 }
 
+module "secrets" {
+  source = "./modules/secrets"
+
+  secret_prefix           = var.secret_prefix
+  environment             = var.environment
+  recovery_window_in_days = var.secret_recovery_window_in_days
+}
+
 module "addons" {
   source = "./modules/addons"
 
-  cluster_name      = module.eks.cluster_name
-  cluster_endpoint  = module.eks.cluster_endpoint
-  cluster_version   = module.eks.cluster_version
-  oidc_provider_arn = module.eks.oidc_provider_arn
-  vpc_id            = module.vpc.vpc_id
-  aws_region        = var.aws_region
+  cluster_name            = module.eks.cluster_name
+  cluster_endpoint        = module.eks.cluster_endpoint
+  cluster_version         = module.eks.cluster_version
+  oidc_provider_arn       = module.eks.oidc_provider_arn
+  vpc_id                  = module.vpc.vpc_id
+  aws_region              = var.aws_region
+  enable_external_secrets = true
+  secrets_manager_arns    = module.secrets.secret_arns
 }
 
 module "cloudfront" {

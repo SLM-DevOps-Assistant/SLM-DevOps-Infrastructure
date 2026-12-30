@@ -28,3 +28,15 @@ variable "aws_region" {
   type        = string
 }
 
+variable "enable_external_secrets" {
+  description = "Whether to install External Secrets Operator (ESO) with least-privilege IRSA for AWS Secrets Manager."
+  type        = bool
+  default     = true
+}
+
+variable "secrets_manager_arns" {
+  description = "Exact AWS Secrets Manager ARNs that ESO's IRSA role is allowed to read."
+  type        = list(string)
+  default     = []
+}
+

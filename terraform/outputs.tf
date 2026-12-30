@@ -33,3 +33,13 @@ output "cloudfront_distribution_id" {
   value       = module.cloudfront.cloudfront_distribution_id
 }
 
+output "orchestrator_secret_name" {
+  description = "AWS Secrets Manager secret name for langgraph-orchestrator."
+  value       = module.secrets.orchestrator_secret_name
+}
+
+output "slm_inference_secret_name" {
+  description = "AWS Secrets Manager secret name for slm-inference."
+  value       = module.secrets.slm_inference_secret_name
+}
+
