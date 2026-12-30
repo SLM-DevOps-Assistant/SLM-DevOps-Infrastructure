@@ -13,8 +13,13 @@ Pure Infrastructure-as-Code (**Terraform** with wrapped official AWS Registry mo
 - **`modules/secrets`**: Provisions empty AWS Secrets Manager containers (`slm-devops/orchestrator`, `slm-devops/slm-inference`) with zero secret values in Terraform state.
 - **`modules/github_oidc`**: Provisions the GitHub Actions OIDC provider and a least-privilege IAM Role (`github_actions_ecr_role_arn`) scoped strictly to `main` branch pushes on the 4 ECR repositories.
 
+## Automation (Layer 1 — Terraform CI/CD)
+
+Infrastructure changes are managed via [`.github/workflows/terraform.yml`](.github/workflows/terraform.yml) using **S3 remote state** (native lockfile) and **keyless GitHub OIDC**:
+- **Pull Requests**: Runs `terraform fmt -check`, `validate`, and posts `terraform plan` as a PR comment.
+- **Merge to `main`**: Saves `tfplan`, pauses at the `production` GitHub Environment approval gate, then runs `terraform apply`.
+
 ## Scripts
 
-- `scripts/build-and-push.sh` — Builds Docker images from the 4 microservice repos and pushes them to ECR.
-- `scripts/sync-secrets-to-aws.sh` — Populates AWS Secrets Manager values out-of-band from local `.env` files / env vars (never touches Git or Terraform state).
-- `scripts/teardown.sh` — Deletes the Kubernetes Ingress/ALB first and runs `terraform destroy` cleanly.
+- `scripts/bootstrap-state.sh` — Day-0 one-time setup: creates the encrypted S3 remote state bucket, GitHub OIDC provider, and Terraform OIDC IAM role.
+- `scripts/teardown.sh` — Cleanly removes the Argo CD `Application` and Ingress/ALB first before running `terraform destroy`.
